@@ -1,0 +1,23 @@
+<div class="history-item">
+    <div class="history-row" data-hash="{{commitHash}}" tabindex="0" role="button" aria-expanded="false">
+        <div class="graph-cell">{{{graphSvg}}}</div>
+        <div class="commit-cell">
+            <div class="avatar-wrap">
+                <img class="avatar-img" src="{{gravatarUrl}}" alt="" />
+                <div class="avatar-initials" style="background:{{avatarColor}}">{{initials}}</div>
+            </div>
+            <div class="commit-info">
+                <div class="commit-message" title="{{commitMessage}}">{{commitMessage}}</div>
+                <div class="commit-meta">
+                    <span class="hash-badge">{{shortHash}}</span>
+                    {{{refsHtml}}}
+                    <span class="meta-author">{{author}}</span>
+                    <span class="meta-date">{{relativeTime}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="diff-container" id="diff-{{commitHash}}" style="display:none; margin-left:{{diffIndent}}px;">
+        <div class="diff-loading"><div class="spinner"></div> Loading diff...</div>
+    </div>
+</div>

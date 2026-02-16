@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commit Details</title>
+<link rel="stylesheet" href="{{styleUri}}">
+</head>
+<body>
+
+<div class="header">
+    <div class="commit-title">{{commitMessage}}</div>
+    <span class="hash-badge">{{shortHash}}</span>
+
+    <div class="author-row">
+        <div class="avatar" style="background:{{avatarColor}}">{{initials}}</div>
+        <div class="author-info">
+            <span class="author-name">{{author}}</span>
+            <span class="author-meta">{{email}} &middot; {{relativeTime}} &middot; {{formattedDate}}</span>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <span class="stat-files">{{fileCount}} file{{fileCountLabelSuffix}} changed</span>
+        <span class="stat-added">+{{totalAdded}}</span>
+        <span class="stat-removed">&minus;{{totalRemoved}}</span>
+    </div>
+</div>
+
+<div class="files-heading">Changed files</div>
+{{{fileCards}}}
+
+<script>
+document.querySelectorAll('.file-header').forEach(header => {
+    header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('open');
+    });
+});
+</script>
+</body>
+</html>

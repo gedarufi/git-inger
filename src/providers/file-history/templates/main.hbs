@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File History</title>
+<link rel="stylesheet" href="{{styleUri}}">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-main">
+        <div class="page-title">History: <span class="file-name">{{fileName}}</span></div>
+        <span class="hash-badge commit-count">{{commitCount}} commit{{commitCountLabelSuffix}}</span>
+    </div>
+</div>
+
+<div class="history-list">
+{{{graphRows}}}
+</div>
+
+<script>
+const vscode = acquireVsCodeApi();
+const loadedDiffs = new Set();
+
+function setExpandedState(row, isExpanded) {
+    const hash = row.dataset.hash;
+    const diffContainer = document.getElementById('diff-' + hash);
+    if (!diffContainer) return;
+
+    row.classList.toggle('expanded', isExpanded);
+    row.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+    diffContainer.style.display = isExpanded ? 'block' : 'none';
+
+    if (isExpanded && !loadedDiffs.has(hash)) {
+        vscode.postMessage({ command: 'loadDiff', hash: hash });
+    }
+}
+
+function toggleRow(row) {
+    const isExpanded = row.getAttribute('aria-expanded') === 'true';
+    setExpandedState(row, !isExpanded);
+}
+
+// Gravatar fallback: hide img, show initials
+document.querySelectorAll('.avatar-img').forEach(img => {
+    img.addEventListener('error', () => {
+        img.style.display = 'none';
+        const fallback = img.parentElement.querySelector('.avatar-initials');
+        if (fallback) fallback.style.display = 'flex';
+    });
+    img.addEventListener('load', () => {
+        const fallback = img.parentElement.querySelector('.avatar-initials');
+        if (fallback) fallback.style.display = 'none';
+    });
+});
+
+document.querySelectorAll('.history-row').forEach(row => {
+    row.addEventListener('click', () => toggleRow(row));
+    row.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleRow(row);
+        }
+    });
+});
+
+window.addEventListener('message', event => {
+    const message = event.data;
+    if (message.command === 'showDiff') {
+        const diffContainer = document.getElementById('diff-' + message.hash);
+        if (diffContainer) {
+            diffContainer.innerHTML = message.diff;
+            loadedDiffs.add(message.hash);
+        }
+    }
+});
+</script>
+</body>
+</html>

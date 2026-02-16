@@ -1,0 +1,63 @@
+{
+  "name": "git-inger",
+  "displayName": "Git Inger",
+  "description": "Show Git line history in VS Code",
+  "version": "0.1.0",
+  "publisher": "YOUR_PUBLISHER_ID",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/git-inger.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitInger.showCommitDetails",
+        "title": "Git Inger: Show Commit Details"
+      },
+      {
+        "command": "gitInger.showFileHistory",
+        "title": "Git Inger: Show File History"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "gitInger.showFileHistory",
+          "group": "git-inger",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "build:webview": "node scripts/build-webview-assets.cjs",
+    "compile": "tsc -p ./ && npm run build:webview",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "sass": "^1.93.2",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8"
+  }
+}

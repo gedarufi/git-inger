@@ -1,0 +1,14 @@
+<div class="file-card{{openClass}}">
+    <div class="file-header">
+        <span class="chevron">&#9654;</span>
+        <span class="status-icon status-{{status}}">{{icon}}</span>
+        <span class="file-path"><span class="dir">{{dir}}</span><span class="name">{{fileName}}</span>{{{renamedNoteHtml}}}</span>
+        <span class="file-changes">
+            {{{addedHtml}}}
+            {{{removedHtml}}}
+        </span>
+    </div>
+    <div class="diff-body">
+        <table class="diff-table">{{{diffRows}}}</table>
+    </div>
+</div>
